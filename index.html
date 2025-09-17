@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hannah's Course Pathway Planner | University of Manchester</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        
+        .app-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 50px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #7c3aed 0%, #3730a3 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .header-info h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
+        }
+        
+        .header-info p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+        
+        .header-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-section {
+            background: white;
+            padding: 1.5rem 1.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 120px;
+            z-index: 90;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: -1px;
+            max-width: 1600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.925rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            cursor: pointer;
+            border-radius: 0.5rem 0.5rem 0 0;
+        }
+        
+        .nav-tab:hover {
+            background: #f1f5f9;
+            color: #475569;
+        }
+        
+        .nav-tab.active {
+            background: #f8fafc;
+            color: #7c3aed;
+            border-bottom-color: #7c3aed;
+        }
+        
+        .main-content {
+            padding: 2.5rem 1.5rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Student Info Section */
+        .student-overview {
+            background: linear-gradient(135deg, #ddd6fe 0%, #c7d2fe 100%);
+            border: 2px solid #7c3aed;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .student-details h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #5b21b6;
+            margin-bottom: 1rem;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .detail-item {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            border: 1px solid #7c3aed;
+            box-shadow: 0 2px 4px rgba(124, 58, 237, 0.1);
+        }
+        
+        .detail-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #5b21b6;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .detail-value {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .priority-indicator {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid #7c3aed;
+        }
+        
+        .priority-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #5b21b6;
+            margin-bottom: 0.5rem;
+        }
+        
+        .priority-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #7c3aed;
+        }
+        
+        /* Pathway Cards */
+        .pathways-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .pathway-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .pathway-card:hover {
+            border-color: #7c3aed;
+            box-shadow: 0 12px 25px rgba(124, 58, 237, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .pathway-card.selected {
+            border-color: #059669;
+            box-shadow: 0 12px 25px rgba(5, 150, 105, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .pathway-card.selected::before {
+            content: "✓ SELECTED";
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #059669;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 10;
+        }
+        
+        .pathway-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .pathway-title {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pathway-subtitle {
+            font-size: 1rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+        
+        .career-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .career-tag {
+            background: #7c3aed;
+            color: white;
+            padding: 0.375rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .pathway-content {
+            padding: 2rem;
+        }
+        
+        .year-preview {
+            margin-bottom: 1.5rem;
+        }
+        
+        .year-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .year-badge {
+            background: #f3f4f6;
+            color: #4b5563;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            margin-right: 0.75rem;
+        }
+        
+        .course-list {
+            font-size: 0.875rem;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        
+        .pathway-footer {
+            padding: 1.5rem 2rem;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .outcome-badge {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        /* Course Selection Interface */
+        .course-selector {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .selector-header {
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1.5rem 2rem;
+        }
+        
+        .selector-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        
+        .selector-subtitle {
+            font-size: 0.925rem;
+            color: #64748b;
+        }
+        
+        .year-sections {
+            padding: 2rem;
+        }
+        
+        .year-section {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background: #f9fafb;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .year-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .year-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .year-label {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #374151;
+        }
+        
+        .credits-counter {
+            background: #7c3aed;
+            color: white;
+            padding: 0.375rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .mandatory-courses, .optional-courses {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 1px solid #d1d5db;
+        }
+        
+        .course-category-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .mandatory-courses .course-category-title {
+            color: #dc2626;
+        }
+        
+        .optional-courses .course-category-title {
+            color: #7c3aed;
+        }
+        
+        .category-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.5rem;
+        }
+        
+        .course-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .course-item:hover {
+            background: #f3f4f6;
+        }
+        
+        .course-item.selected {
+            background: #ecfdf5;
+            border-color: #059669;
+        }
+        
+        .course-item.mandatory {
+            background: #fef2f2;
+            border-color: #fecaca;
+            cursor: default;
+        }
+        
+        .course-checkbox {
+            margin-right: 0.75rem;
+            width: 1.125rem;
+            height: 1.125rem;
+            accent-color: #7c3aed;
+        }
+        
+        .course-info {
+            flex: 1;
+        }
+        
+        .course-name {
+            font-size: 0.925rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.25rem;
+        }
+        
+        .course-details {
+            font-size: 0.8125rem;
+            color: #6b7280;
+        }
+        
+        .course-credits {
+            background: #f3f4f6;
+            color: #4b5563;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.75rem;
+        }
+        
+        /* Progress Tracker */
+        .progress-tracker {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .tracker-header {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+        }
+        
+        .tracker-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tracker-subtitle {
+            opacity: 0.9;
+            font-size: 0.925rem;
+        }
+        
+        .progress-content {
+            padding: 2rem;
+        }
+        
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .progress-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .progress-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress-label {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 0.5rem;
+            background: #e5e7eb;
+            border-radius: 0.25rem;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #7c3aed 0%, #a855f7 100%);
+            border-radius: 0.25rem;
+            transition: width 0.3s ease;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.925rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #7c3aed 0%, #3730a3 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(124, 58, 237, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #374151;
+            border: 2px solid #d1d5db;
+        }
+        
+        .btn-secondary:hover {
+            background: #f9fafb;
+            border-color: #7c3aed;
+            color: #7c3aed;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .pathways-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .nav-tabs {
+                overflow-x: auto;
+                padding: 0 1rem;
+            }
+            
+            .main-content {
+                padding: 1.5rem 1rem;
+            }
+            
+            .student-overview {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="header-info">
+                    <h1>Course Pathway Planner</h1>
+                    <p>University of Manchester • Politics & International Relations with Arabic</p>
+                </div>
+                <div class="header-badge">
+                    October 2025 Start
+                </div>
+            </div>
+        </header>
+        
+        <nav class="nav-section">
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="switchTab('overview')">Overview</button>
+                <button class="nav-tab" onclick="switchTab('pathways')">Career Pathways</button>
+                <button class="nav-tab" onclick="switchTab('selector')">Course Selection</button>
+                <button class="nav-tab" onclick="switchTab('timeline')">3-Year Timeline</button>
+                <button class="nav-tab" onclick="switchTab('progress')">Progress Tracker</button>
+            </div>
+        </nav>
+        
+        <main class="main-content">
+            <!-- Overview Tab -->
+            <div id="overview" class="tab-content active">
+                <div class="student-overview">
+                    <div class="student-details">
+                        <h2>Student Overview</h2>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <div class="detail-label">Student</div>
+                                <div class="detail-value">Hannah Ramzan</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Course</div>
+                                <div class="detail-value">Politics & IR with Arabic</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">University</div>
+                                <div class="detail-value">University of Manchester</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Start Date</div>
+                                <div class="detail-value">October 2025</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="priority-indicator">
+                        <div class="priority-title">Year 1 Selection</div>
+                        <div class="priority-value">3 Modules</div>
+                    </div>
+                </div>
+                
+                <div class="course-selector">
+                    <div class="selector-header">
+                        <h2 class="selector-title">Year 1 Module Requirements</h2>
+                        <p class="selector-subtitle">3 mandatory modules + select 3 optional modules (total 120 credits)</p>
+                    </div>
+                    <div class="year-sections">
+                        <div class="year-section">
+                            <div class="year-header">
+                                <div class="year-label">Year 1 - Foundation Year</div>
+                                <div class="credits-counter" id="year1-credits">60/120 Credits</div>
+                            </div>
+                            <div class="courses-grid">
+                                <div class="mandatory-courses">
+                                    <h3 class="course-category-title">
+                                        <svg class="category-icon" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        Mandatory Modules (60 credits)
+                                    </h3>
+                                    <div class="course-item mandatory">
+                                        <div class="course-info">
+                                            <div class="course-name">History and Politics of the Middle East and North Africa</div>
+                                            <div class="course-details">Foundation course for regional specialization</div>
+                                        </div>
+                                        <div class="course-credits">20</div>
+                                    </div>
+                                    <div class="course-item mandatory">
+                                        <div class="course-info">
+                                            <div class="course-name">Arabic Language 1</div>
+                                            <div class="course-details">Fundamental Arabic language skills</div>
+                                        </div>
+                                        <div class="course-credits">20</div>
+                                    </div>
+                                    <div class="course-item mandatory">
+                                        <div class="course-info">
+                                            <div class="course-name">Arabic Language 2</div>
+                                            <div class="course-details">Intermediate Arabic language development</div>
+                                        </div>
+                                        <div class="course-credits">20</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="optional-courses">
+                                    <h3 class="course-category-title">
+                                        <svg class="category-icon" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        Optional Modules (choose 3 for 60 credits)
+                                    </h3>
+                                    <div class="course-item" onclick="toggleCourse(this)" data-credits="20">
+                                        <input type="checkbox" class="course-checkbox">
+                                        <div class="course-info">
+                                            <div class="course-name">The History and Sociopolitics of Palestine/Israel (1882–1967)</div>
+                                            <div class="course-details">Regional focus, supports MENA pathway</div>
+                                        </div>
+                                        <div class="course-credits">20</div>
+                                    </div>
+                                    <div class="course-item" onclick="toggleCourse(this)" data-credits="20">
+                                        <input type="checkbox" class="course-checkbox">
+                                        <div class="course-info">
+                                            <div class="course-name">Introduction to Islam</div>
+                                            <div class="course-details">Religious and political foundations</div>
+                                        </div>
+                                        <div class="course-credits">20</div>
+                                    </div>
+                                    <div class="course-item" onclick="toggleCourse(this)" data-credits="20">
+                                        <input type="checkbox" class="course-checkbox">
+                                        <div class="course-info">
+                                            <div class="course-name">Cultural Anthropology of the Middle East and North Africa</div>
+                                            <div class="course-details">Cultural and social understanding</div>
+                                        </div>
+                                        <div class="course-credits">20</div>
+                                    </div>
+                                    <div class="course-item" onclick="toggleCourse(this)" data-credits="20">
+                                        <input type="checkbox" class="course-checkbox">
+                                        <div class="course-info">
+                                            <div class="course-name">Introduction to Comparative Politics</div>
+                                            <div class="course-details">Broad political analysis framework</div>
+                                        </div>
+                                        <div class="course-credits">20</div>
+                                    </div>
+                                    <div class="course-item" onclick="toggleCourse(this)" data-credits="20">
+                                        <input type="checkbox" class="course-checkbox">
+                                        <div class="course-info">
+                                            <div class="course-name">Politics of the Global Economy</div>
+                                            <div class="course-details">International economics and politics</div>
+                                        </div>
+                                        <div class="course-credits">20</div>
+                                    </div>
+                                    <div class="course-item" onclick="toggleCourse(this)" data-credits="20">
+                                        <input type="checkbox" class="course-checkbox">
+                                        <div class="course-info">
+                                            <div class="course-name">Introduction to International Politics</div>
+                                            <div class="course-details">Global affairs and international relations</div>
+                                        </div>
+                                        <div class="course-credits">20</div>
+                                    </div>
+                                    <div class="course-item" onclick="toggleCourse(this)" data-credits="20">
+                                        <input type="checkbox" class="course-checkbox">
+                                        <div class="course-info">
+                                            <div class="course-name">Introduction to Political Theory</div>
+                                            <div class="course-details">Philosophical foundations of politics</div>
+                                        </div>
+                                        <div class="course-credits">20</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Career Pathways Tab -->
+            <div id="pathways" class="tab-content">
+                <div class="pathways-grid">
+                    <div class="pathway-card" onclick="selectPathway(1)" id="pathway-1">
+                        <div class="pathway-header">
+                            <div class="pathway-title">Middle East & Diplomacy Specialist</div>
+                            <div class="pathway-subtitle">Regional expertise for diplomatic and advisory roles</div>
+                            <div class="career-tags">
+                                <span class="career-tag">Diplomacy</span>
+                                <span class="career-tag">Foreign Office</span>
+                                <span class="career-tag">Sovereign Funds</span>
+                                <span class="career-tag">NGOs</span>
+                            </div>
+                        </div>
+                        <div class="pathway-content">
+                            <div class="year-preview">
+                                <div class="year-title">
+                                    <span class="year-badge">Year 1</span>
+                                    Recommended Modules
+                                </div>
+                                <div class="course-list">
+                                    • Palestine/Israel History & Politics<br>
+                                    • Introduction to Islam<br>
+                                    • Cultural Anthropology of MENA
+                                </div>
+                            </div>
+                            <div class="year-preview">
+                                <div class="year-title">
+                                    <span class="year-badge">Years 2-4</span>
+                                    Specialization Path
+                                </div>
+                                <div class="course-list">
+                                    Regional politics, Islamic thought, postcolonial literature, gender politics in MENA, contemporary Islam debates
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pathway-footer">
+                            <div class="outcome-badge">Deep MENA specialist + Arabic fluency → High-value diplomatic advisory</div>
+                        </div>
+                    </div>
+                    
+                    <div class="pathway-card" onclick="selectPathway(2)" id="pathway-2">
+                        <div class="pathway-header">
+                            <div class="pathway-title">Global Politics, Security & Consultancy</div>
+                            <div class="pathway-subtitle">International affairs and strategic analysis</div>
+                            <div class="career-tags">
+                                <span class="career-tag">Consultancy</span>
+                                <span class="career-tag">Intelligence</span>
+                                <span class="career-tag">Risk Advisory</span>
+                                <span class="career-tag">Think Tanks</span>
+                            </div>
+                        </div>
+                        <div class="pathway-content">
+                            <div class="year-preview">
+                                <div class="year-title">
+                                    <span class="year-badge">Year 1</span>
+                                    Recommended Modules
+                                </div>
+                                <div class="course-list">
+                                    • Politics of the Global Economy<br>
+                                    • Introduction to International Politics<br>
+                                    • Introduction to Political Theory
+                                </div>
+                            </div>
+                            <div class="year-preview">
+                                <div class="year-title">
+                                    <span class="year-badge">Years 2-4</span>
+                                    Specialization Path
+                                </div>
+                                <div class="course-list">
+                                    Security studies, globalisation politics, international political economy, global capitalism analysis
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pathway-footer">
+                            <div class="outcome-badge">Security + Economy + International Politics → Strategic consultancy expertise</div>
+                        </div>
+                    </div>
+                    
+                    <div class="pathway-card" onclick="selectPathway(3)" id="pathway-3">
+                        <div class="pathway-header">
+                            <div class="pathway-title">Hybrid: MENA + Global Politics</div>
+                            <div class="pathway-subtitle">Regional expertise with global strategic perspective</div>
+                            <div class="career-tags">
+                                <span class="career-tag">Sovereign Funds</span>
+                                <span class="career-tag">Political Risk</span>
+                                <span class="career-tag">Diplomatic Advisory</span>
+                                <span class="career-tag">Intelligence</span>
+                            </div>
+                        </div>
+                        <div class="pathway-content">
+                            <div class="year-preview">
+                                <div class="year-title">
+                                    <span class="year-badge">Year 1</span>
+                                    Recommended Modules
+                                </div>
+                                <div class="course-list">
+                                    • Palestine/Israel History & Politics<br>
+                                    • Introduction to Islam<br>
+                                    • Politics of the Global Economy
+                                </div>
+                            </div>
+                            <div class="year-preview">
+                                <div class="year-title">
+                                    <span class="year-badge">Years 2-4</span>
+                                    Specialization Path
+                                </div>
+                                <div class="course-list">
+                                    Regional specialisation + global security studies + international political economy + decolonising perspectives
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pathway-footer">
+                            <div class="outcome-badge">MENA + International Politics dual expertise → Premium advisory positioning</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="switchTab('selector')">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+                        </svg>
+                        Select My Modules
+                    </button>
+                    <button class="btn btn-secondary" onclick="switchTab('timeline')">View 3-Year Plan</button>
+                </div>
+            </div>
+            
+            <!-- Course Selector Tab -->
+            <div id="selector" class="tab-content">
+                <div class="course-selector">
+                    <div class="selector-header">
+                        <h2 class="selector-title">Interactive Course Selection Tool</h2>
+                        <p class="selector-subtitle">Select your Year 1 optional modules based on your chosen career pathway</p>
+                    </div>
+                    <div id="selectorContent">
+                        <!-- Content will be populated by JavaScript based on selected pathway -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline Tab -->
+            <div id="timeline" class="tab-content">
+                <div class="course-selector">
+                    <div class="selector-header">
+                        <h2 class="selector-title">3-Year Course Timeline</h2>
+                        <p class="selector-subtitle">Complete pathway visualization from Year 1 to graduation</p>
+                    </div>
+                    <div id="timelineContent">
+                        <!-- Timeline content populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Progress Tracker Tab -->
+            <div id="progress" class="tab-content">
+                <div class="progress-tracker">
+                    <div class="tracker-header">
+                        <h2 class="tracker-title">Selection Progress</h2>
+                        <p class="tracker-subtitle">Track your module selection and pathway completion</p>
+                    </div>
+                    <div class="progress-content">
+                        <div class="progress-grid">
+                            <div class="progress-card">
+                                <div class="progress-value" id="selected-modules">0</div>
+                                <div class="progress-label">Modules Selected</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="modules-progress" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-card">
+                                <div class="progress-value" id="selected-credits">60</div>
+                                <div class="progress-label">Total Credits</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="credits-progress" style="width: 50%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-card">
+                                <div class="progress-value" id="pathway-match">0%</div>
+                                <div class="progress-label">Pathway Match</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="pathway-progress" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-card">
+                                <div class="progress-value" id="readiness-score">Not Ready</div>
+                                <div class="progress-label">Application Readiness</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="readiness-progress" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="export-selection">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                            <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                        </svg>
+                        Export Selection
+                    </button>
+                    <button class="btn btn-secondary" onclick="resetSelection()">Reset All</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Application State
+        let selectedPathway = 0;
+        let selectedModules = [];
+        let totalCredits = 60; // Starting with mandatory credits
+        
+        // Pathway data
+        const pathwayData = {
+            1: {
+                name: "Middle East & Diplomacy Specialist",
+                recommended: ["palestine-israel", "islam", "cultural-anthropology"],
+                year2: ["arab-jewish-nationalisms", "women-gender-mena", "islamic-thought", "postcolonial-literature", "security-studies"],
+                year4: ["contemporary-islam", "maghreb", "community-memory", "postcolonial-politics", "dissertation"]
+            },
+            2: {
+                name: "Global Politics, Security & Consultancy", 
+                recommended: ["global-economy", "international-politics", "political-theory"],
+                year2: ["security-studies", "globalisation", "asia-pacific", "environmental", "international-questions"],
+                year4: ["international-economy", "africa-global", "capitalism-crisis", "race-ethnicity", "war-peace"]
+            },
+            3: {
+                name: "Hybrid: MENA + Global Politics",
+                recommended: ["palestine-israel", "islam", "global-economy"],
+                year2: ["arab-jewish-nationalisms", "islamic-thought", "security-studies", "globalisation", "political-theory-world"],
+                year4: ["contemporary-islam", "maghreb", "international-economy", "africa-global", "decolonising-rights"]
+            }
+        };
+        
+        // Course mapping
+        const courseMapping = {
+            "palestine-israel": "The History and Sociopolitics of Palestine/Israel (1882–1967)",
+            "islam": "Introduction to Islam", 
+            "cultural-anthropology": "Cultural Anthropology of the Middle East and North Africa",
+            "comparative-politics": "Introduction to Comparative Politics",
+            "global-economy": "Politics of the Global Economy",
+            "international-politics": "Introduction to International Politics", 
+            "political-theory": "Introduction to Political Theory"
+        };
+        
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked nav tab
+            event.target.classList.add('active');
+            
+            // Initialize tab-specific content
+            if (tabName === 'selector') {
+                updateSelectorContent();
+            } else if (tabName === 'timeline') {
+                updateTimelineContent();
+            } else if (tabName === 'progress') {
+                updateProgressTracking();
+            }
+        }
+        
+        // Pathway selection
+        function selectPathway(pathwayNumber) {
+            selectedPathway = pathwayNumber;
+            
+            // Update visual selection
+            document.querySelectorAll('.pathway-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById(`pathway-${pathwayNumber}`).classList.add('selected');
+            
+            // Auto-select recommended modules
+            autoSelectRecommended(pathwayNumber);
+            updateProgressTracking();
+        }
+        
+        // Auto-select recommended modules for pathway
+        function autoSelectRecommended(pathwayNumber) {
+            const recommended = pathwayData[pathwayNumber].recommended;
+            const moduleElements = document.querySelectorAll('.course-item:not(.mandatory)');
+            
+            // First, clear all selections
+            selectedModules = [];
+            moduleElements.forEach(element => {
+                element.classList.remove('selected');
+                const checkbox = element.querySelector('.course-checkbox');
+                if (checkbox) checkbox.checked = false;
+            });
+            
+            // Then select recommended modules
+            recommended.forEach(moduleKey => {
+                const courseName = courseMapping[moduleKey];
+                const element = Array.from(moduleElements).find(el => 
+                    el.querySelector('.course-name').textContent.includes(courseName.split(' ')[0])
+                );
+                
+                if (element) {
+                    element.classList.add('selected');
+                    const checkbox = element.querySelector('.course-checkbox');
+                    if (checkbox) checkbox.checked = true;
+                    selectedModules.push(moduleKey);
+                }
+            });
+            
+            updateCreditsCounter();
+        }
+        
+        // Toggle course selection
+        function toggleCourse(element) {
+            const checkbox = element.querySelector('.course-checkbox');
+            const credits = parseInt(element.dataset.credits);
+            const courseName = element.querySelector('.course-name').textContent;
+            
+            if (checkbox.checked) {
+                // Deselect
+                checkbox.checked = false;
+                element.classList.remove('selected');
+                selectedModules = selectedModules.filter(m => 
+                    !courseName.includes(courseMapping[m]?.split(' ')[0] || '')
+                );
+                totalCredits -= credits;
+            } else {
+                // Select (but check limit)
+                if (selectedModules.length >= 3) {
+                    alert('You can only select 3 optional modules. Please deselect another module first.');
+                    return;
+                }
+                
+                checkbox.checked = true;
+                element.classList.add('selected');
+                
+                // Add to selected modules (simplified mapping)
+                const moduleKey = Object.keys(courseMapping).find(key => 
+                    courseName.includes(courseMapping[key].split(' ')[0])
+                );
+                if (moduleKey) selectedModules.push(moduleKey);
+                
+                totalCredits += credits;
+            }
+            
+            updateCreditsCounter();
+            updateProgressTracking();
+        }
+        
+        // Update credits counter
+        function updateCreditsCounter() {
+            const counter = document.getElementById('year1-credits');
+            if (counter) {
+                counter.textContent = `${totalCredits}/120 Credits`;
+            }
+        }
+        
+        // Update selector content based on pathway
+        function updateSelectorContent() {
+            const content = document.getElementById('selectorContent');
+            if (!selectedPathway) {
+                content.innerHTML = `
+                    <div style="text-align: center; padding: 3rem;">
+                        <h3 style="margin-bottom: 1rem; color: #64748b;">No pathway selected</h3>
+                        <p style="color: #64748b; margin-bottom: 2rem;">Please select a career pathway first to see recommended modules.</p>
+                        <button class="btn btn-primary" onclick="switchTab('pathways')">Choose Pathway</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            const pathway = pathwayData[selectedPathway];
+            content.innerHTML = `
+                <div style="padding: 2rem;">
+                    <div style="background: #f0f9ff; border: 1px solid #0ea5e9; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 2rem;">
+                        <h3 style="color: #0c4a6e; margin-bottom: 0.5rem;">Selected Pathway: ${pathway.name}</h3>
+                        <p style="color: #075985;">Based on your career goals in diplomacy and consultancy, these modules are recommended for Year 1:</p>
+                    </div>
+                    
+                    <div class="year-section">
+                        <h3 style="margin-bottom: 1rem;">Recommended Year 1 Optional Modules</h3>
+                        <div style="display: grid; gap: 1rem;">
+                            ${pathway.recommended.map(moduleKey => `
+                                <div class="course-item selected" data-credits="20">
+                                    <input type="checkbox" class="course-checkbox" checked disabled>
+                                    <div class="course-info">
+                                        <div class="course-name">${courseMapping[moduleKey]}</div>
+                                        <div class="course-details">✓ Recommended for your pathway</div>
+                                    </div>
+                                    <div class="course-credits">20</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="confirmSelection()">Confirm Selection</button>
+                        <button class="btn btn-secondary" onclick="switchTab('pathways')">Change Pathway</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Update timeline content
+        function updateTimelineContent() {
+            const content = document.getElementById('timelineContent');
+            if (!selectedPathway) {
+                content.innerHTML = `
+                    <div style="text-align: center; padding: 3rem;">
+                        <p style="color: #64748b;">Select a career pathway to see the complete 3-year timeline.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const pathway = pathwayData[selectedPathway];
+            content.innerHTML = `
+                <div style="padding: 2rem;">
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="color: #7c3aed; margin-bottom: 1rem;">${pathway.name} - Complete Timeline</h3>
+                    </div>
+                    
+                    <div class="timeline-year" style="margin-bottom: 2rem; padding: 1.5rem; background: #f8fafc; border-radius: 0.75rem; border-left: 4px solid #7c3aed;">
+                        <h4 style="color: #1f2937; margin-bottom: 1rem;">Year 1 (2025-26) - Foundation</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div>
+                                <strong>Mandatory (60 credits):</strong>
+                                <ul style="margin-top: 0.5rem; color: #374151;">
+                                    <li>History & Politics of MENA</li>
+                                    <li>Arabic Language 1</li>
+                                    <li>Arabic Language 2</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <strong>Optional (60 credits):</strong>
+                                <ul style="margin-top: 0.5rem; color: #374151;">
+                                    ${pathway.recommended.map(key => `<li>${courseMapping[key]}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-year" style="margin-bottom: 2rem; padding: 1.5rem; background: #fefce8; border-radius: 0.75rem; border-left: 4px solid #eab308;">
+                        <h4 style="color: #1f2937; margin-bottom: 1rem;">Year 2 (2026-27) - Specialization</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div>
+                                <strong>Mandatory:</strong>
+                                <ul style="margin-top: 0.5rem; color: #374151;">
+                                    <li>Arabic Language 3</li>
+                                    <li>Arabic Language 4</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <strong>Recommended Optional:</strong>
+                                <ul style="margin-top: 0.5rem; color: #374151;">
+                                    ${pathway.year2.slice(0, 4).map(course => `<li>${course.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-year" style="padding: 1.5rem; background: #f0fdf4; border-radius: 0.75rem; border-left: 4px solid #059669;">
+                        <h4 style="color: #1f2937; margin-bottom: 1rem;">Year 4 (2027-28) - Advanced & Dissertation</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div>
+                                <strong>Mandatory:</strong>
+                                <ul style="margin-top: 0.5rem; color: #374151;">
+                                    <li>Media & Business Arabic</li>
+                                    <li>Arabic Language 5</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <strong>Recommended Optional:</strong>
+                                <ul style="margin-top: 0.5rem; color: #374151;">
+                                    ${pathway.year4.slice(0, 4).map(course => `<li>${course.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Update progress tracking
+        function updateProgressTracking() {
+            document.getElementById('selected-modules').textContent = selectedModules.length;
+            document.getElementById('selected-credits').textContent = totalCredits;
+            
+            // Update progress bars
+            const moduleProgress = (selectedModules.length / 3) * 100;
+            const creditProgress = (totalCredits / 120) * 100;
+            
+            document.getElementById('modules-progress').style.width = `${moduleProgress}%`;
+            document.getElementById('credits-progress').style.width = `${creditProgress}%`;
+            
+            // Calculate pathway match
+            let pathwayMatch = 0;
+            if (selectedPathway && pathwayData[selectedPathway]) {
+                const recommended = pathwayData[selectedPathway].recommended;
+                const matches = recommended.filter(r => selectedModules.includes(r)).length;
+                pathwayMatch = Math.round((matches / recommended.length) * 100);
+            }
+            
+            document.getElementById('pathway-match').textContent = `${pathwayMatch}%`;
+            document.getElementById('pathway-progress').style.width = `${pathwayMatch}%`;
+            
+            // Update readiness score
+            const readiness = selectedModules.length === 3 && pathwayMatch >= 66 ? 'Ready!' : 'In Progress';
+            const readinessProgress = selectedModules.length === 3 && pathwayMatch >= 66 ? 100 : Math.max(moduleProgress, pathwayMatch);
+            
+            document.getElementById('readiness-score').textContent = readiness;
+            document.getElementById('readiness-progress').style.width = `${readinessProgress}%`;
+        }
+        
+        // Confirm selection
+        function confirmSelection() {
+            if (selectedModules.length !== 3) {
+                alert('Please select exactly 3 optional modules before confirming.');
+                return;
+            }
+            
+            alert(`Selection confirmed!\n\nSelected modules:\n${selectedModules.map(key => `• ${courseMapping[key]}`).join('\n')}\n\nYou can now proceed with your application to the University of Manchester.`);
+        }
+        
+        // Reset selection
+        function resetSelection() {
+            selectedModules = [];
+            selectedPathway = 0;
+            totalCredits = 60;
+            
+            // Clear UI
+            document.querySelectorAll('.pathway-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            document.querySelectorAll('.course-item:not(.mandatory)').forEach(element => {
+                element.classList.remove('selected');
+                const checkbox = element.querySelector('.course-checkbox');
+                if (checkbox) checkbox.checked = false;
+            });
+            
+            updateCreditsCounter();
+            updateProgressTracking();
+        }
+        
+        // Export selection
+        document.getElementById('export-selection').addEventListener('click', function() {
+            if (selectedModules.length !== 3) {
+                alert('Please complete your selection first.');
+                return;
+            }
+            
+            const exportData = {
+                student: "Hannah Ramzan",
+                university: "University of Manchester", 
+                course: "Politics & International Relations with Arabic",
+                startDate: "October 2025",
+                selectedPathway: selectedPathway ? pathwayData[selectedPathway].name : "None",
+                year1Selection: {
+                    mandatory: [
+                        "History and Politics of the Middle East and North Africa (20 credits)",
+                        "Arabic Language 1 (20 credits)",
+                        "Arabic Language 2 (20 credits)"
+                    ],
+                    optional: selectedModules.map(key => `${courseMapping[key]} (20 credits)`)
+                },
+                totalCredits: totalCredits,
+                selectionDate: new Date().toLocaleDateString()
+            };
+            
+            const blob = new Blob([JSON.stringify(exportData, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'hannah_course_selection.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+        
+        // Initialize app
+        window.addEventListener('load', function() {
+            updateCreditsCounter();
+            updateProgressTracking();
+        });
+    </script>
+</body>
+</html>
